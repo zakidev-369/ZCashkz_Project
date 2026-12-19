@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZecLink Studio — Zcash payment requests</title>
+<link rel="stylesheet" href="/styles.css">
+<script src="/vendor/qr.js" defer></script><script src="/app.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="brand"><div class="logo">Z<span></span></div><div><strong>ZecLink<span class="brand-accent"> Studio</span></strong><small> ZCASH BUILD WEEKEND</small></div></div><div class="header-right"><span class="local"><i></i> Local session</span><a href="https://zips.z.cash/zip-0321" target="_blank" rel="noreferrer">ZIP 321 ↗</a></div></header>
+<main>
+<section class="intro"><div class="intro-content"><div class="eyebrow"><span class="dot"></span> DEVELOPER TOOLS</div><h1>Request payments.<br><span>Verify before you pay.</span></h1><p>Create and inspect Zcash payment links with address checks, shielded-receiver controls and portable QR codes.</p></div><div class="intro-note"><div class="outline-icon">◎</div><div><b>No wallet connection required</b><p>No seed phrases, accounts or blockchain broadcasts.</p></div></div></section>
+<nav class="tabs" aria-label="Workspace"><button id="create-tab" class="tab active" type="button" aria-selected="true"><span>＋</span> Create request</button><button id="inspect-tab" class="tab" type="button" aria-selected="false"><span>⌕</span> Inspect link</button></nav>
+<div class="workspace">
+<section class="panel input-panel" id="create-panel">
+<div class="panel-title"><div><h2>New payment request</h2><p>Configure the recipient and payment details.</p></div><button class="button ghost" id="demo" type="button">Load demo</button></div>
+<div class="field split"><div><label for="network">Network</label><select id="network"><option value="testnet">Testnet · TAZ</option><option value="mainnet">Mainnet · ZEC</option></select></div><div><label>Privacy guard</label><label class="toggle"><input type="checkbox" id="guard" checked><span class="switch"></span><span>Shielded only</span></label></div></div>
+<div id="demo-notice" class="notice warning hidden">This is a public specification example address. For demonstration only — do not send funds to it. Replace it with your own testnet wallet address.</div>
+<form id="builder" novalidate>
+<div id="recipients"></div>
+<button type="button" class="button add" id="add">＋ Add recipient <span id="count"></span></button>
+<div class="form-footer"><p>All processing stays on this computer.</p><button class="button primary" type="submit">Generate request <span>→</span></button></div>
+</form>
+</section>
+<section class="panel input-panel hidden" id="inspect-panel">
+<div class="panel-title"><div><h2>Inspect a payment link</h2><p>Review the exact recipient and amounts before opening a wallet.</p></div><button id="inspect-demo" class="button ghost" type="button">Load example</button></div>
+<div class="field split"><div><label for="inspect-network">Expected network</label><select id="inspect-network"><option value="auto">Detect automatically</option><option value="testnet">Testnet · TAZ</option><option value="mainnet">Mainnet · ZEC</option></select></div><div><label>Privacy guard</label><label class="toggle"><input type="checkbox" id="inspect-guard"><span class="switch"></span><span>Shielded only</span></label></div></div>
+<div class="field"><label for="inspect-uri">Payment request URI</label><textarea rows="7" id="inspect-uri" spellcheck="false" placeholder="zcash:…" maxlength="8192"></textarea><small>Paste the full URI. Unknown required parameters and malformed links are rejected.</small></div>
+<div class="form-footer"><p>Validation is not a guarantee of ownership.</p><button class="button primary" type="button" id="inspect">Inspect request <span>→</span></button></div>
+</section>
+<section class="panel result-panel">
+<div class="panel-title"><div><h2>Request preview</h2><p>Review the generated or inspected details.</p></div><span id="status" class="status neutral">Awaiting input</span></div>
+<div id="error" class="notice error hidden" role="alert"></div>
+<div id="empty" class="empty"><div class="empty-art"><div class="corner c1"></div><div class="corner c2"></div><div class="corner c3"></div><div class="corner c4"></div><div class="empty-symbol">⌗</div></div><h3>Your payment request will appear here</h3><p>Fill out a request or use the demo to see the payment link, QR code and validation report.</p></div>
+<div id="result" class="hidden" aria-live="polite">
+<div class="summary"><div><div class="muted">Requested total</div><div class="amount" id="total">—</div></div><div class="summary-right"><span class="tag" id="result-network"></span><span class="muted" id="recipient-count"></span></div></div>
+<div class="qr-area"><canvas id="qr" aria-label="Payment request QR code" role="img"></canvas><p id="qr-note" class="muted"></p><div class="action-row"><button class="button outline" id="download-qr">↓ Save PNG</button><button class="button outline" id="copy">Copy link</button></div></div>
+<div class="field uri-field"><label for="uri-output">Payment URI</label><textarea id="uri-output" readonly rows="3" spellcheck="false"></textarea></div>
+<div class="details" id="details"></div>
+<div id="warnings"></div>
+<div class="notice info"><strong>Encoding validated, not paid.</strong> Check the recipient in a compatible wallet. ZecLink never signs, broadcasts, confirms or tracks payments.</div>
+</div>
+</section>
+</div>
+<div class="lower"><section><span class="feature-icon">✓</span><div><h3>Address & network checks</h3><p>Base58Check, Bech32 and Unified Address receiver parsing.</p></div></section><section><span class="feature-icon">◇</span><div><h3>Exact monetary amounts</h3><p>Integer zatoshis prevent rounding errors; up to eight decimal places.</p></div></section><section><span class="feature-icon">◈</span><div><h3>Memo awareness</h3><p>UTF-8 byte limits and warnings before sharing sensitive data.</p></div></section></div>
+</main>
+<footer><span>ZecLink Studio · Zcash Build Weekend 2026</span><span>Prototype · No transaction execution · <a href="https://zips.z.cash/zip-0316" target="_blank" rel="noreferrer">ZIP 316 ↗</a></span></footer>
+<template id="recipient-template">
+<div class="recipient"><div class="recipient-heading"><h3></h3><button class="remove button ghost" type="button">Remove</button></div>
+<div class="field"><label>Recipient address <span class="required">*</span><textarea class="address" rows="2" spellcheck="false" placeholder="utest1… or ztestsapling1…" required></textarea></label><div class="address-feedback" aria-live="polite"></div></div>
+<div class="split"><div class="field"><label>Amount <span class="optional">optional</span><div class="amount-input"><input class="amount-field" type="text" inputmode="decimal" placeholder="0.00"><span class="unit">TAZ</span></div></label></div><div class="field"><label>Label <span class="optional">optional</span><input class="label-field" type="text" placeholder="Campus workshop" maxlength="180"></label></div></div>
+<div class="field"><label>Shielded memo <span class="optional">optional</span><textarea class="memo" rows="2" placeholder="Invoice or reference number"></textarea></label><small class="memo-count">0 / 512 bytes</small></div>
+<div class="field"><label>Wallet message <span class="optional">optional</span><input class="message" type="text" placeholder="Thank you for your support" maxlength="180"></label></div>
+</div>
+</template>
+</body></html>
